@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayan Shararah | Engineering Portfolio</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#081628;color:#f4f4ee;--gold:#ffca78;--blue:#a8dfff}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh}
+.scene{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 33% 48%,#0b291c,#020906 78%)}
+main{isolation:isolate;min-height:100dvh;display:flex;flex-direction:column;gap:clamp(24px,5vh,70px);max-width:1600px;margin:auto;padding:clamp(20px,4vw,65px)}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#detail{grid-column:1;grid-row:1;max-width:650px;padding:22px 26px;border-left:2px solid var(--gold);background:transparent;text-shadow:0 2px 8px #000,0 1px 3px #000;border-radius:0 15px 15px 0}
+#detail h1{font-size:clamp(32px,5.5vw,74px);letter-spacing:-.06em;line-height:1.02;margin:0 0 12px}
+#detail h2{font-size:clamp(24px,3.4vw,48px);line-height:1.05;margin:0 0 12px}
+#detail p,#detail ul{line-height:1.55;color:#e2eaf5;margin:0 0 14px}#detail ul{padding-left:20px}#detail li+li{margin-top:7px}
+.links{display:flex;gap:15px;flex-wrap:wrap}.links a{color:var(--gold);text-underline-offset:4px}
+.arrived{animation:arrive .35s ease-out}@keyframes arrive{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+#project-panel{
+  box-sizing:border-box;width:min(1440px,88vw);max-height:86dvh;overflow:auto;
+  overscroll-behavior:contain;padding:0;margin:auto;border:1px solid #3dc987;border-radius:8px;
+  color:#d8f7e8;background:#050f0c;box-shadow:0 0 28px #25e78f30,0 22px 90px #000a;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+#project-panel::backdrop{background:#02080655}
+#project-panel[open]{animation:project-open .2s ease-out}
+@keyframes project-open{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.project-content{
+  position:relative;isolation:isolate;overflow:hidden;padding:clamp(16px,3vw,36px);
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#57f7a508 3px 4px);
+}
+.binary-rain{position:absolute;z-index:-1;inset:0;display:flex;justify-content:space-around;overflow:hidden;pointer-events:none}
+.binary-rain span{
+  flex:none;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;
+  color:#54e99c;opacity:.27;font:clamp(11px,1.05vw,16px)/1 ui-monospace,monospace;
+  letter-spacing:.33em;text-shadow:0 0 8px #43ee91;
+  animation:binary-fall var(--speed) linear infinite;animation-delay:var(--phase);
+}
+@keyframes binary-fall{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+#project-description{line-height:1.6}
+:root{background:#040d09;color:#e3f8eb;--gold:#91ffbb;--blue:#8af2b5}
+#detail,#project-menu{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+#detail{background:linear-gradient(90deg,#04120bef,#04120bb5)}
+#detail h1{text-shadow:0 0 20px #45ffad55}
+#detail p{color:#e3f8eb}
+.studio-network{position:absolute;inset:0;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 3px,#9dffb909 3px 4px)}
+.studio-network .binary-rain{z-index:auto;mask-image:linear-gradient(0deg,transparent,#000 14% 88%,transparent)}
+.studio-network .binary-rain span{opacity:.52}
+.studio-network svg{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.network-rail{stroke:#5bffa8;stroke-width:1.1;opacity:.24;vector-effect:non-scaling-stroke}
+.network-pulse{stroke:#aaffce;stroke-width:2;stroke-dasharray:7 93;stroke-linecap:round;filter:drop-shadow(0 0 4px #25ff8e);vector-effect:non-scaling-stroke;animation:signal-flow var(--speed) linear infinite;animation-delay:var(--phase)}
+@keyframes signal-flow{to{stroke-dashoffset:-100}}
+@media(max-width:760px){.scene{position:fixed;height:auto;bottom:0}main{padding-top:clamp(32px,12vh,100px)}.studio-network .binary-rain span:nth-child(even){display:none}}
+@media(max-width:600px){#project-panel{width:calc(100% - 24px)}}
+@media(prefers-reduced-motion:reduce){#project-panel[open]{animation:none}}
+.project-close{
+  flex:none;padding:0 13px;min-height:44px;border:1px solid #73ffb8;border-radius:4px;
+  background:#103b24;color:#dbffeb;font-size:clamp(12px,2.4vw,15px);font-weight:700;
+}
+.project-close:hover{background:#1b5736}
+#detail{align-self:start}
+.profile-portrait{
+  overflow:hidden;width:clamp(152px,16vw,224px);aspect-ratio:1;
+  margin:0 0 15px;border:1px solid #50f7a3;border-radius:5px;
+  background:#062518;box-shadow:0 0 20px #1aff842c;
+}
+.profile-portrait img{display:block;width:100%;height:100%;object-fit:cover}
+#project-menu{align-self:center;margin-top:auto;width:min(100%,1320px);text-align:center}
+.project-node{
+  border:1px solid #49e79e8a;border-radius:6px;background:#051c12f5;color:#dbffeb;
+}
+.project-node:hover{background:#123e29}
+#projects{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:18px}
+.project-node{position:relative;display:grid;align-content:center;gap:10px;padding:14px 10px;min-height:110px}
+.project-node svg{width:min(100%,105px);height:23px;fill:none}
+.node-rail{stroke:#45b581;stroke-width:1.4}
+.node-signal{stroke:#beffd9;stroke-width:2.5;stroke-dasharray:12 88;stroke-dashoffset:12;opacity:0;filter:drop-shadow(0 0 5px #46ffab)}
+.project-node.is-tracing{border-color:#a8ffcb;box-shadow:0 0 16px #43ffab55}
+.project-node.is-tracing .node-signal{opacity:1;animation:node-travel 1.25s linear both}
+@keyframes node-travel{to{stroke-dashoffset:-100}}
+@media(max-width:760px){#projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#project-panel{position:relative;width:min(1100px,calc(100% - 36px));max-height:none;overflow:visible;margin:clamp(164px,32vh,350px) auto 52px;scroll-margin-top:24px}
+#project-panel[hidden]{display:none}
+#project-panel.in-transit{background:transparent;border-color:transparent;box-shadow:none}
+.project-content.waiting{visibility:hidden}
+.project-content.project-arrival{animation:project-reveal .34s ease-out both}
+@keyframes project-reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#travel-line{position:absolute;left:0;width:100%;z-index:3;pointer-events:none;overflow:visible;fill:none}
+#travel-line[hidden]{display:none}
+.travel-rail{stroke:#42966d;stroke-width:1.5;opacity:.46}
+.travel-glow{stroke:#78ffab;stroke-width:3;stroke-dasharray:100 100;filter:drop-shadow(0 0 6px #2bff87)}
+.travel-tip{fill:#d6ffe4;filter:drop-shadow(0 0 6px #44ff92)}
+#project-menu-title{margin:0;font-size:clamp(21px,2.4vw,31px)}
+.project-menu-hint{margin:16px 0 0;color:#9bcdb4;text-transform:uppercase;letter-spacing:.18em;font-size:clamp(10px,1.25vw,14px)}
+.project-node{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.project-node:hover,.project-node:focus-visible{border-color:#92ffc6;box-shadow:0 0 16px #43ffab44;transform:translateY(-4px)}
+main{gap:clamp(20px,3vh,38px)}
+#detail{
+  align-self:center;width:min(100%,720px);text-align:center;
+  padding:clamp(10px,2vh,24px) clamp(12px,3vw,32px);
+  border:0;border-radius:12px;background:linear-gradient(180deg,#04120bef,#04120b70);
+}
+#detail h1{font-size:clamp(34px,5.2vw,68px)}
+#detail p{max-width:58ch;margin-inline:auto}
+.profile-portrait{width:clamp(100px,11vw,148px);margin-inline:auto}
+#runner{width:min(100%,850px);align-self:center;font:14px ui-monospace,monospace}
+.runner-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
+.runner-header h2{font-size:clamp(16px,2vw,21px);margin:0;color:#bbffdb}
+.runner-control{border:1px solid #49e79e8a;border-radius:5px;background:#051c12;color:#dbffeb;padding:8px 11px}
+#runner-play{display:block;width:100%;padding:0;overflow:hidden;border-color:#52c68b;background:#03120b}
+#runner-play canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.runner-footer{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 16px;margin-top:8px;color:#b7d7c7;font-size:12px}
+#runner-score{color:#baffd7;font-variant-numeric:tabular-nums}
+.profile-links{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:8px;
+  width:max-content;max-width:100%;margin:18px auto 0;padding:8px 0 0;
+  border-top:1px solid #4ad18b43;
+}
+.profile-links a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  padding:7px 12px;border:1px solid transparent;border-radius:7px;
+  color:#c1f1d8;font-size:14px;text-decoration:none;
+}
+.profile-links a::after{content:"↗" / "";color:#73d6a3;font-size:12px}
+.profile-links a:hover,.profile-links a:focus-visible{
+  color:#f0fff6;background:#0b2c1e;border-color:#52c78b80;
+}
+@media(max-width:360px){.profile-links{gap:3px}.profile-links a{padding-inline:7px}}
+.project-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:0 0 20px}
+.project-gallery[hidden]{display:none}
+.gallery-tile{display:flex;flex-direction:column;gap:9px;padding:8px;text-align:left;color:#dbffeb;background:#071b13;border:1px solid #498f70;border-radius:7px}
+.gallery-tile:hover,.gallery-tile:focus-visible{border-color:#8dffc3;background:#102e21}
+.gallery-tile img{display:block;width:100%;height:clamp(125px,24vw,235px);object-fit:contain;background:#03110b;border-radius:4px}
+.gallery-tile span{padding:0 4px 2px;font-size:13px}
+#gallery-viewer{position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:clamp(10px,2.5vw,28px);border:0;color:#e5fff0;background:#020906f7;font:inherit}
+#gallery-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;animation:gallery-enter .22s ease-out both}
+#gallery-viewer::backdrop{background:#020906ef}
+.gallery-toolbar,.gallery-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gallery-toolbar h2{margin:0;font-size:clamp(16px,2.5vw,26px)}
+.gallery-toolbar button,.gallery-footer button{padding:8px 12px;min-height:44px;border:1px solid #589d7e;border-radius:5px;background:#0a271a;color:#dbffeb}
+#gallery-image{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+#gallery-image.gallery-arrival{animation:gallery-enter .22s ease-out both}
+#gallery-caption{text-align:center;font-size:clamp(11px,1.6vw,14px)}
+@keyframes gallery-enter{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#gallery-viewer[open],#gallery-image.gallery-arrival{animation:none}}
+.home-overview #detail{margin-inline:auto}
+.locked-status{display:inline-flex;align-items:center;gap:6px;color:#a4d9bb;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+.lock-icon{position:relative;display:inline-block;width:10px;height:7px;margin-top:4px;border:1px solid currentColor;border-radius:2px}
+.lock-icon::before{content:"";position:absolute;width:6px;height:5px;left:1px;top:-5px;border:1px solid currentColor;border-bottom:0;border-radius:4px 4px 0 0}
+.project-node.project-locked{gap:6px;cursor:default;opacity:.73;background:#071b14;border-color:#5e8e7780}
+.project-locked .locked-status{justify-self:center}
+.project-locked .locked-note{font-size:11px;color:#b5cfc2;line-height:1.25}
+.project-node.project-locked:hover,.project-node.project-locked:focus-visible{opacity:.95;transform:none;box-shadow:none;border-color:#79b99b}
+.project-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:clamp(8px,1.4vw,16px)}
+.gallery-tile{height:100%;gap:8px}
+.gallery-tile img{height:auto;aspect-ratio:16/9}
+.dossier{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin:0;max-width:none}
+#dossier-intro{grid-column:1/-1;margin:0;color:#e1f8e9;max-width:85ch}
+.dossier-section{border-top:1px solid #58f2a355;padding-top:11px}
+.dossier-section h3{margin:0 0 7px;color:#9df4c4;font-size:15px}
+.dossier-section ul,.dossier-section ol{margin:0;padding-left:1.35em}
+.dossier-section li+li{margin-top:5px}
+.dossier-section li::marker{color:#77d7a2}
+.dossier-section .dossier-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
+.dossier-tags li,.dossier-tags li+li{margin:0;padding:3px 8px;border:1px solid #57bc9066;border-radius:4px;background:#0a2218;color:#c9f8dd;font-size:12px}
+@media(max-width:640px){.dossier{grid-template-columns:1fr}}
+main{position:relative}
+.showcases{width:min(100%,520px);align-self:center;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,28px);font:13px ui-monospace,monospace}
+.showcase{min-width:0;text-align:center}
+.showcase canvas{display:block;width:100%;height:154px;cursor:grab;touch-action:pan-y}
+.showcase canvas.is-dragging{cursor:grabbing}
+.showcase canvas:focus-visible{outline:1px solid #75ecaa;outline-offset:2px}
+.showcase-workshop canvas{height:114px;margin-top:40px}
+.showcase h2{margin:4px 0;font-size:clamp(11px,1.1vw,15px);letter-spacing:.08em;color:#d9ffeb;text-transform:uppercase}
+.showcase p{margin:0;color:#99c8ae;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.showcase-status{width:max-content;max-width:100%;margin:5px auto 0;display:flex;align-items:center;gap:8px}
+.showcase-status .locked-status{font-size:9px}
+.showcase-status .lock-icon{animation:lock-glow 2.8s ease-in-out infinite}
+.showcase-signal{width:54px;height:5px;background:linear-gradient(90deg,transparent,#67ffaf 50%,transparent) 0 0/18px 100% no-repeat,#183c2a;mask-image:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 8px);animation:showcase-load 1.9s linear infinite}
+@keyframes lock-glow{50%{opacity:.42}}
+@keyframes showcase-load{from{background-position:-18px 0,0 0}to{background-position:54px 0,0 0}}
+@media(min-width:1180px){
+  .showcases{position:absolute;top:clamp(20px,4vw,65px);right:clamp(18px,3vw,55px);width:clamp(176px,17vw,246px);grid-template-columns:1fr;gap:8px}
+  .showcase-workshop canvas{height:104px;margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.showcase-status .lock-icon,.showcase-signal{animation:none}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+<div class="studio-network">
+  <div class="binary-rain" aria-hidden="true"></div>
+  <svg viewBox="0 0 1280 800" preserveAspectRatio="none" aria-hidden="true">
+    <path class="network-rail" d="M0 166H191L245 220H394L485 311H670L729 252H1030L1110 172H1280"/>
+    <path class="network-pulse" d="M0 166H191L245 220H394L485 311H670L729 252H1030L1110 172H1280" pathLength="100" style="--speed:5s;--phase:-2s"/>
+    <path class="network-rail" d="M0 488H160L234 414H381L438 471H627L690 534H944L1040 438H1280"/>
+    <path class="network-pulse" d="M0 488H160L234 414H381L438 471H627L690 534H944L1040 438H1280" pathLength="100" style="--speed:7s;--phase:-4s"/>
+    <path class="network-rail" d="M122 0V102L160 140V338L226 404V520L307 601H472L541 670V800"/>
+    <path class="network-pulse" d="M122 0V102L160 140V338L226 404V520L307 601H472L541 670V800" pathLength="100" style="--speed:8s;--phase:-6s"/>
+    <path class="network-rail" d="M1280 620H1116L1037 699H836L767 630H674L613 691H262L153 800"/>
+    <path class="network-pulse" d="M1280 620H1116L1037 699H836L767 630H674L613 691H262L153 800" pathLength="100" style="--speed:6s;--phase:-1s"/>
+    <path class="network-rail" d="M1008 0V111L933 186V334L870 397H751L710 438V531L780 601V800"/>
+    <path class="network-pulse" d="M1008 0V111L933 186V334L870 397H751L710 438V531L780 601V800" pathLength="100" style="--speed:9s;--phase:-3s"/>
+  </svg>
+</div>
+</div>
+<main>
+<div class="home-overview">
+<article id="detail">
+  <div id="profile-info"></div>
+  <nav class="profile-links" aria-label="Contact">
+    <a href="mailto:nayarhd@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/rayan-shararah-77b893452/">LinkedIn</a>
+    <a href="https://github.com/RayanSharara">GitHub</a>
+  </nav>
+</article>
+</div>
+<section id="runner" aria-labelledby="runner-title" hidden>
+  <div class="runner-header">
+    <h2 id="runner-title">Circuit Runner</h2>
+    <button class="runner-control" id="runner-pause" type="button">Pause</button>
+  </div>
+  <button class="runner-control" id="runner-play" type="button" aria-label="Play Circuit Runner or jump" aria-describedby="runner-help">
+    <canvas width="640" height="124" aria-hidden="true"></canvas>
+  </button>
+  <div class="runner-footer">
+    <span id="runner-help" role="status">Demo running · Tap the track or focus it and press Space to play</span>
+    <span id="runner-score">Score 0</span>
+  </div>
+</section>
+<nav id="project-menu" aria-labelledby="project-menu-title">
+  <h2 id="project-menu-title">Projects &amp; Services</h2>
+  <div id="projects"></div>
+  <p class="project-menu-hint">Select a project to explore</p>
+</nav>
+<aside class="showcases" aria-label="Locked project showcases">
+  <article class="showcase">
+    <canvas data-model="robot" tabindex="0" role="img" aria-label="InMoov-inspired 3D humanoid robot on a holographic platform. Drag or use Left and Right Arrow to rotate."></canvas>
+    <h2>Humanoid Robot</h2>
+    <p>System under development</p>
+    <div class="showcase-status">
+      <span class="showcase-signal" aria-hidden="true"></span>
+      <span class="locked-status"><span class="lock-icon" aria-hidden="true"></span>Locked</span>
+    </div>
+  </article>
+  <article class="showcase showcase-workshop">
+    <canvas data-model="workshop" tabindex="0" role="img" aria-label="3D vehicle suspended over a workshop lift. Drag or use Left and Right Arrow to rotate."></canvas>
+    <h2>Workshop Simulation</h2>
+    <p>System initializing</p>
+    <div class="showcase-status">
+      <span class="showcase-signal" aria-hidden="true"></span>
+      <span class="locked-status"><span class="lock-icon" aria-hidden="true"></span>Locked</span>
+    </div>
+  </article>
+</aside>
+</main>
+<svg id="travel-line" aria-hidden="true" hidden>
+  <path class="travel-rail"/>
+  <path class="travel-glow" pathLength="100"/>
+  <circle class="travel-tip" r="4"/>
+</svg>
+<section id="project-panel" aria-labelledby="project-title" hidden>
+  <div class="project-content">
+    <div class="binary-rain" aria-hidden="true"></div>
+    <header class="project-header">
+      <h2 id="project-title" tabindex="-1"></h2>
+      <button class="project-close" id="project-close" type="button">← Go back</button>
+    </header>
+    <div id="project-gallery" class="project-gallery" role="group" aria-label="Project image gallery" hidden></div>
+    <div id="project-description" class="dossier">
+      <p id="dossier-intro"></p>
+      <section class="dossier-section">
+        <h3>What this project does</h3><ul id="dossier-does"></ul>
+      </section>
+      <section class="dossier-section">
+        <h3>How it works</h3><ol id="dossier-steps"></ol>
+      </section>
+      <section class="dossier-section">
+        <h3>Key features</h3><ul id="dossier-features"></ul>
+      </section>
+      <section class="dossier-section">
+        <h3>Tools / Technologies</h3><ul class="dossier-tags" id="dossier-tools"></ul>
+      </section>
+    </div>
+  </div>
+</section>
+<dialog id="gallery-viewer" aria-labelledby="gallery-title">
+  <header class="gallery-toolbar">
+    <h2 id="gallery-title"></h2>
+    <button type="button" id="gallery-close" autofocus>× Close</button>
+  </header>
+  <img id="gallery-image" alt="">
+  <footer class="gallery-footer">
+    <button type="button" id="gallery-prev" aria-label="Previous image">←</button>
+    <span id="gallery-caption" aria-live="polite"></span>
+    <button type="button" id="gallery-next" aria-label="Next image">→</button>
+  </footer>
+</dialog>
+<script src="projects.js"></script>
+<script src="project-gallery.js"></script>
+<script src="runner.js" defer></script>
+<script src="showcase.js" defer></script>
+<script>
+const detail=document.querySelector("#detail");
+const list=document.querySelector("#projects");
+const panel=document.querySelector("#project-panel");
+const projectTitle=document.querySelector("#project-title");
+const dossierIntro=document.querySelector("#dossier-intro");
+const dossierLists=["does","steps","features","tools"].map(key=>[key,document.querySelector("#dossier-"+key)]);
+function element(tag,text){const node=document.createElement(tag);node.textContent=text;return node;}
+for(const rain of document.querySelectorAll(".binary-rain")){
+  for(let i=0;i<28;i++){
+    const bits=Array.from({length:112},()=>Math.random()<.5?"0":"1").join("");
+    const column=element("span",bits+bits);
+    column.style.setProperty("--speed",(12+i%7*1.2)+"s");
+    column.style.setProperty("--phase",(-i*1.7)+"s");
+    rain.append(column);
+  }
+}
+function showProfile(){
+  const portrait=element("div","");
+  portrait.className="profile-portrait";
+  const image=element("img","");
+  image.src="cyberpunk-avatar.webp";
+  image.alt="Fictional cyberpunk avatar with pixel-art visor and orange jacket trim";
+  portrait.append(image);
+  const tagline=element("p","");
+  tagline.append(element("strong","Driven by curiosity. Built through engineering."));
+  const bio=element("p","Electrical & Computer Engineering student passionate about embedded systems, robotics, and transforming ambitious ideas into reality.");
+  detail.querySelector("#profile-info").replaceChildren(portrait,element("h1","Rayan Shararah"),tagline,bio);
+  detail.classList.remove("arrived");
+  void detail.offsetWidth;
+  detail.classList.add("arrived");
+}
+const projectContent=panel.querySelector(".project-content");
+const travelLine=document.querySelector("#travel-line");
+const rail=travelLine.querySelector(".travel-rail");
+const glow=travelLine.querySelector(".travel-glow");
+const tip=travelLine.querySelector(".travel-tip");
+let travelFrame, activeNode, menuScroll;
+const travelDuration=1250;
+function stopTravel(){
+  cancelAnimationFrame(travelFrame);
+  travelLine.toggleAttribute("hidden",true);
+  activeNode?.classList.remove("is-tracing");
+}
+function travelTo(destination,onArrival,returning=false){
+  const origin=window.scrollY;
+  const button=activeNode.getBoundingClientRect();
+  const target=panel.getBoundingClientRect();
+  const startX=button.left+button.width/2;
+  const endX=target.left+target.width/2;
+  const height=target.top-button.bottom;
+  const mid=height/2;
+  const bend=Math.min(42,Math.abs(endX-startX)/2,mid/2);
+  const turn=Math.sign(endX-startX);
+  const route="M"+startX+" 0 V"+(mid-bend)+" L"+(startX+turn*bend)+" "+mid+
+    " H"+(endX-turn*bend)+" L"+endX+" "+(mid+bend)+" V"+height;
+  rail.setAttribute("d",route);
+  glow.setAttribute("d",route);
+  travelLine.style.top=(origin+button.bottom)+"px";
+  travelLine.style.height=height+"px";
+  travelLine.setAttribute("viewBox","0 0 "+document.documentElement.clientWidth+" "+height);
+  travelLine.toggleAttribute("hidden",false);
+  const length=rail.getTotalLength();
+  let started;
+  function step(now){
+    started??=now;
+    const progress=Math.min(1,(now-started)/travelDuration);
+    const eased=progress*progress*(3-2*progress);
+    const lit=returning?1-eased:eased;
+    const point=rail.getPointAtLength(length*lit);
+    glow.style.strokeDashoffset=100*(1-lit);
+    tip.setAttribute("cx",point.x);
+    tip.setAttribute("cy",point.y);
+    window.scrollTo({top:origin+(destination-origin)*eased,behavior:"instant"});
+    if(progress<1){travelFrame=requestAnimationFrame(step);return;}
+    onArrival();
+  }
+  travelFrame=requestAnimationFrame(step);
+}
+function setInTransit(waiting){
+  projectContent.classList.toggle("waiting",waiting);
+  panel.classList.toggle("in-transit",waiting);
+}
+document.querySelector("#project-close").addEventListener("click",()=>{
+  stopTravel();
+  const goBack=()=>{
+    stopTravel();
+    panel.hidden=true;
+    setInTransit(false);
+    activeNode?.focus({preventScroll:true});
+  };
+  setInTransit(true);
+  travelTo(menuScroll,goBack,true);
+});
+const routes=[
+  "M2 23H30L48 7H94L111 19H158",
+  "M2 25H26L43 14H81L98 3H128L147 20H158",
+  "M2 20H44L62 6H101L118 21H158",
+  "M2 7H32L47 23H87L108 11H158",
+  "M2 23H24L41 8H76L95 20H122L138 6H158"
+];
+for(const [index,project] of projects.entries()){
+  const button=element("button","");
+  button.type="button";
+  button.className="project-node";
+  button.setAttribute("aria-controls","project-panel");
+  if(project.locked){
+    button.classList.add("project-locked");
+    button.setAttribute("aria-disabled","true");
+    button.removeAttribute("aria-controls");
+    const status=element("span","Locked");
+    status.className="locked-status";
+    const lock=element("span","");
+    lock.className="lock-icon";
+    lock.setAttribute("aria-hidden","true");
+    status.prepend(lock);
+    const note=element("span",project.locked);
+    note.className="locked-note";
+    button.append(status,element("span",project.title),note);
+    list.append(button);
+    continue;
+  }
+  const circuit=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  circuit.setAttribute("viewBox","0 0 160 28");
+  circuit.setAttribute("aria-hidden","true");
+  for(const className of ["node-rail","node-signal"]){
+    const path=document.createElementNS(circuit.namespaceURI,"path");
+    path.setAttribute("d",routes[index]);
+    path.setAttribute("pathLength","100");
+    path.setAttribute("class",className);
+    circuit.append(path);
+  }
+  button.append(circuit,element("span",project.title));
+  button.addEventListener("click",()=>{
+    stopTravel();
+    activeNode=button;
+    projectContent.classList.remove("project-arrival");
+    menuScroll=window.scrollY;
+    projectTitle.textContent=project.title;
+    showProjectGallery(project);
+    dossierIntro.textContent=project.intro;
+    for(const [key,section] of dossierLists){
+      section.replaceChildren(...project[key].map(item=>element("li",item)));
+    }
+    panel.hidden=false;
+    const openProject=()=>{
+      stopTravel();
+      setInTransit(false);
+      projectContent.classList.add("project-arrival");
+      projectTitle.focus({preventScroll:true});
+    };
+    setInTransit(true);
+    void button.offsetWidth;
+    button.classList.add("is-tracing");
+    travelTo(window.scrollY+panel.getBoundingClientRect().top-24,openProject);
+  });
+  list.append(button);
+}
+showProfile();
+</script>
+</body>
+</html>
